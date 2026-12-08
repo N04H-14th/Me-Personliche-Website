@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Experience - 'Atiqah Aqlima</title>
+    <link rel="icon" type="image/x-icon" href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTPViY-q5PkX_0GHevg7Qq0lbs0I9XWF_RPuymv3mT_Bg&s=10">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        body {
+            margin: 0;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        #bg-video{
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            object-fit: cover;
+            z-index: -1;
+        }
+        .content {
+            margin-left: 110px;
+            padding: 30px 30px 20px 30px;
+            box-sizing: border-box;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            transition: margin-left 0.5s;
+        }
+        .sidenav:hover ~ .content {
+            margin-left: 280px;
+        }
+
+        .boxy {
+            width: 100%;
+            max-width: 1150px;
+            margin: 0 auto;
+        }
+        .header {
+            background-color: rgba(255, 255, 255, 0.55);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgb(13, 13, 47);
+            border-radius: 18px;
+            padding: 16px 28px;
+            margin-bottom: 32px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 1.45rem;
+            letter-spacing: 2px;
+            color: rgb(13, 13, 47);
+        }
+        .header span {
+            font-size: 0.85rem;
+            font-weight: bold;
+            color: rgb(13, 13, 47);
+        }
+        .resumekinda {
+            background-color: rgba(255, 255, 255, 0.62);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgb(13, 13, 47);
+            border-radius: 18px;
+            padding: 36px 42px;
+            color: #1e293b;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+        }
+        .top-i {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            padding-bottom: 24px;
+            margin-bottom: 26px;
+            border-bottom: 1.5px solid rgba(13, 13, 47, 0.25);
+        }
+        .resume-avatar {
+            width: 95px;
+            height: 95px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid rgb(13, 13, 47);
+            box-shadow: 0 4px 12px rgba(13, 13, 47, 0.25);
+            flex-shrink: 0;
+        }
+        .resumename h2 {
+            margin: 0 0 6px 0;
+            font-size: 1.35rem;
+            letter-spacing: 0.5px;
+            color: rgb(13, 13, 47);
+        }
+        .resumename p {
+            margin: 0;
+            font-size: 0.98rem;
+            font-weight: 600;
+            color: #334155;
+        }
+        .section1 {
+            margin-bottom: 28px;
+        }
+        .section1:last-child {
+            margin-bottom: 0;
+        }
+        .section-title {
+            margin: 0 0 14px 0;
+            font-size: 1.1rem;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+            color: rgb(13, 13, 47);
+            border-bottom: 1px solid rgba(13, 13, 47, 0.2);
+            padding-bottom: 6px;
+        }
+        .profile-text {
+            margin: 0;
+            font-size: 0.95rem;
+            line-height: 1.7;
+            color: #1e293b;
+        }
+        .timeline {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 18px;
+        }
+        .timeline:last-child {
+            margin-bottom: 0;
+        }
+        .timeline-year {
+            width: 125px;
+            flex-shrink: 0;
+            font-weight: bold;
+            font-size: 0.95rem;
+            color: rgb(13, 13, 47);
+            padding-top: 2px;
+        }
+        .timeline-content {
+            flex: 1;
+            border-left: 2px solid rgb(13, 13, 47);
+            padding-left: 20px;
+        }
+        .job-company {
+            margin: 0 0 4px 0;
+            font-size: 1rem;
+            font-weight: bold;
+            color: rgb(13, 13, 47);
+        }
+        .job-role {
+            margin: 0;
+            font-size: 0.92rem;
+            color: #334155;
+        }
+        .activity-list {
+            list-style-type: disc;
+            padding-left: 18px;
+            margin: 0;
+            font-size: 0.93rem;
+            line-height: 1.75;
+        }
+        .activity-list li {
+            display: list-item;
+            margin-bottom: 4px;
+            cursor: default;
+        }
+        .contact {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px 24px;
+            font-size: 0.93rem;
+        }
+        .contact-item {
+            display: flex;
+            align-items: center;
+        }
+        .contact-label {
+            font-weight: bold;
+            color: rgb(13, 13, 47);
+            min-width: 105px;
+        }
+        .contact-value, .contact-value a {
+            color: #1e293b;
+            text-decoration: none;
+        }
+        .contact-value a:hover {
+            color: rgb(2, 45, 2);
+            text-decoration: underline;
+        }
+        .back-to-top-box {
+            display: inline-block;
+            background-color: rgba(255, 255, 255, 0.72);
+            backdrop-filter: blur(8px);
+            border: 1.5px solid rgb(13, 13, 47);
+            border-radius: 14px;
+            padding: 10px 24px;
+            margin-bottom: 16px;
+            color: rgb(13, 13, 47);
+            font-weight: bold;
+            font-size: 0.9rem;
+            text-decoration: none;
+            text-shadow: none;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            transition: all 0.25s ease;
+        }
+        .back-to-top-box:hover {
+            background-color: rgb(13, 13, 47);
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+        .site-footer {
+            margin-top: auto;
+            padding-top: 28px;
+            text-align: center;
+            color: #ffffff;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+        }
+        .site-footer p {
+            margin: 0 auto;
+            max-width: 850px;
+        }
+        @media (max-width: 768px) {
+            .resumekinda {
+                padding: 24px;
+            }
+            .top-i {
+                flex-direction: column;
+                text-align: center;
+            }
+            .timeline {
+                flex-direction: column;
+            }
+            .timeline-year {
+                margin-bottom: 6px;
+            }
+            .contact {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body id="top">
+    <video autoplay muted loop playsinline id="bg-video">
+        <source src="C:\mypersonalwebsite\video\slugcat-rain-world-moewalls-com.mp4" type="video/mp4">
+    </video>
+
+   <div class="sidenav">
+    <div class="user">
+        <a href="homepage.html">
+            <img src="C:\mypersonalwebsite\images\WhatsApp Image 2026-11-21 at 10.59.53.jpeg" class="user-img" width="50">
+            <div>
+                <h2>'ATIQAH AQLIMA</h2>
+            </div>
+            <img src="C:\mypersonalwebsite\images\dragon.png" class="dragon-img">
+        </a>
+    </div>
+    <ul>
+        <li>
+            <a href="biodata.html">
+                <img src="C:\mypersonalwebsite\images\user.png">
+                <p>User</p>
+            </a>
+        </li>
+        <li>
+            <a href="experience.html">
+                <img src="C:\mypersonalwebsite\images\experience.png">
+                <p>Experience</p>
+            </a>
+        </li>
+        <li>
+            <a href="education.html">
+                <img src="C:\mypersonalwebsite\images\mortarboard.png">
+                <p>Education</p>
+            </a>
+        </li>
+        <li>
+            <a href="myfamily.html">
+                <img src="C:\mypersonalwebsite\images\family.png">
+                <p>Family</p>
+            </a>
+        </li>
+        <li>
+            <a href="gallery.html">
+                <img src="C:\mypersonalwebsite\images\gallery.png">
+                <p>Gallery</p>
+            </a>
+        </li>
+    </ul>
+    </div>
+
+    <main class="content">
+        <div class="boxy">
+
+            <header class="header">
+                <h1>EXPERIENCE</h1>
+                <span>IMD318 &bull; Personal Website</span>
+            </header>
+
+            <div class="resumekinda">
+
+                <div class="top-i">
+                    <img src="C:\mypersonalwebsite\images\WhatsApp Image 2026-11-22 at 07.50.12.jpeg" alt="'Atiqah Aqlima" class="resume-avatar">
+                    <div class="resumename">
+                        <h2>'ATIQAH AQLIMA XXXXX XXXXXX</h2>
+                        <p>Diploma in Information Management &bull; Universiti Teknologi MARA (UiTM)</p>
+                    </div>
+                </div>
+
+                <div class="section1">
+                    <h3 class="section-title">Profile</h3>
+                    <p class="profile-text">
+                        As an Information Management student at Universiti Teknologi MARA (UiTM), I am a dedicated and adaptable individual with hands-on experience in customer service, administrative support, and campus event coordination. Eager to apply organizational and digital management skills in a professional environment.
+                    </p>
+                </div>
+
+                <div class="section1">
+                    <h3 class="section-title">Work Experience</h3>
+
+                    <div class="timeline">
+                        <div class="timeline-year">20XX</div>
+                        <div class="timeline-content">
+                            <p class="job-company">XXX XXXXX XXXXXXXXXX BOOKSHOP</p>
+                            <p class="job-role">Sales Assistant</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline">
+                        <div class="timeline-year">20XX</div>
+                        <div class="timeline-content">
+                            <p class="job-company">XXX XXXXXXX SDN BHD</p>
+                            <p class="job-role">Intern</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section1">
+                    <h3 class="section-title">Activities</h3>
+
+                    <div class="timeline">
+                        <div class="timeline-year">20XX – 20XX</div>
+                        <div class="timeline-content">
+                            <ul class="activity-list">
+                                <li>Participated in university faculty programs and student development workshops.</li>
+                                <li>Participated in information management seminars and academic talks.</li>
+                                <li>Participated in campus community and co-curricular events.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section1">
+                    <h3 class="section-title">Contact</h3>
+                    <div class="contact">
+                        <div class="contact-item">
+                            <span class="contact-label">No. Phone :</span>
+                            <span class="contact-value">XXX-XXXXXXX</span>
+                        </div>
+                        <div class="contact-item">
+                            <span class="contact-label">Instagram :</span>
+                            <span class="contact-value">_.xxxxxxxxxxxx</span>
+                        </div>
+                        <div class="contact-item">
+                            <span class="contact-label">TikTok :</span>
+                            <span class="contact-value">@xxxxx_xxx</span>
+                        </div>
+                        <div class="contact-item">
+                            <span class="contact-label">Email :</span>
+                            <span class="contact-value">XXXXXXXXXXX@student.uitm.edu.my</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="site-footer">
+            <a href="#top" class="back-to-top-box">&uarr; Back to Top &uarr;</a>
+            <p><strong>Statement of Responsibility: </strong>This website was created by 'Atiqah Aqlima with the intention of fulfilling the individual assignment of IMD318.<br>
+            &copy; 2026 'Atiqah Aqlima aka NOAH14TH. Hak Cipta Terpelihara. | <strong>Created: </strong>6th November 2026 | <strong>Last Updated: </strong>12th December 2026</p>
+        </footer>
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>My Family - 'Atiqah Aqlima</title>
+    <link rel="icon" type="image/x-icon" href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTPViY-q5PkX_0GHevg7Qq0lbs0I9XWF_RPuymv3mT_Bg&s=10">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        .back-to-top-box {
+            display: inline-block;
+            background-color: rgba(255, 255, 255, 0.72);
+            backdrop-filter: blur(8px);
+            border: 1.5px solid rgb(13, 13, 47);
+            border-radius: 14px;
+            padding: 10px 24px;
+            margin-bottom: 16px;
+            color: rgb(13, 13, 47);
+            font-weight: bold;
+            font-size: 0.9rem;
+            text-decoration: none;
+            text-shadow: none;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            transition: all 0.25s ease;
+        }
+        .back-to-top-box:hover {
+            background-color: rgb(13, 13, 47);
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+        body {
+            background-image: url("https://images.pexels.com/photos/8394127/pexels-photo-8394127.jpeg");
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            background-size: cover;
+            margin: 0;
+        }
+        .content {
+            margin-left: 110px;
+            padding: 30px 30px 20px 30px;
+            box-sizing: border-box;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            transition: margin-left 0.5s;
+        }
+        .sidenav:hover ~ .content {
+            margin-left: 280px;
+        }
+        .boxy {
+            width: 100%;
+            max-width: 1150px;
+            margin: 0 auto;
+        }
+        .header {
+            background-color: rgba(255, 255, 255, 0.55);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgb(13, 13, 47);
+            border-radius: 18px;
+            padding: 16px 28px;
+            margin-bottom: 32px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 1.45rem;
+            letter-spacing: 2px;
+            color: rgb(13, 13, 47);
+        }
+        .header span {
+            font-size: 0.85rem;
+            font-weight: bold;
+            color: rgb(13, 13, 47);
+        }
+        .myfamilyboxy {
+            background-color: rgba(255, 255, 255, 0.62);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgb(13, 13, 47);
+            border-radius: 18px;
+            padding: 36px 42px;
+            color: #1e293b;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+        }
+        .myfamilyplace {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 16px;
+            padding-bottom: 28px;
+            margin-bottom: 28px;
+            border-bottom: 1.5px solid rgba(13, 13, 47, 0.25);
+        }
+        .family-photo-wrapper {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+        }
+        .family-photo {
+            width: 100%;
+            max-width: 520px;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 14px;
+            border: 2px solid rgb(13, 13, 47);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+            cursor: pointer;
+            transition: transform 0.25s ease;
+        }
+        .family-photo:hover {
+            transform: scale(1.02);
+        }
+        .caption p {
+            margin: 0;
+            font-style: italic;
+            font-size: 1.15rem;
+            line-height: 1.7;
+            color: rgb(13, 13, 47);
+        }
+        .family-table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            border-radius: 14px;
+            border: 1.5px solid rgb(13, 13, 47);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+            background-color: rgba(255, 255, 255, 0.55);
+        }
+        .family-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.98rem;
+            color: #1e293b;
+        }
+        .family-table caption {
+            font-size: 1.15rem;
+            font-weight: bold;
+            letter-spacing: 1.2px;
+            color: rgb(13, 13, 47);
+            padding: 14px 20px;
+            background-color: rgba(255, 255, 255, 0.65);
+            border-bottom: 1.5px solid rgb(13, 13, 47);
+        }
+        .family-table thead th {
+            background-color: rgb(13, 13, 47);
+            color: #ffffff;
+            text-align: left;
+            padding: 13px 20px;
+            font-size: 1rem;
+            letter-spacing: 0.5px;
+        }
+        .family-table td {
+            padding: 12px 20px;
+            border-bottom: 1px solid rgba(13, 13, 47, 0.18);
+            color: #1e293b;
+            vertical-align: middle;
+        }
+        .group-banner td {
+            background-color: rgba(13, 13, 47, 0.14) !important;
+            font-weight: bold;
+            color: rgb(13, 13, 47);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.85rem;
+        }
+        .family-table tbody tr:nth-child(even):not(.group-banner) {
+            background-color: rgba(255, 255, 255, 0.45);
+        }
+        .family-table tbody tr:hover:not(.group-banner) td {
+            background-color: rgba(13, 13, 47, 0.08);
+            transition: background-color 0.2s ease;
+        }
+        .member-role {
+            font-weight: bold;
+            color: rgb(13, 13, 47);
+            width: 35%;
+        }
+        .rel-list {
+            list-style-type: disc;
+            margin: 0;
+            padding-left: 20px;
+        }
+        .rel-list li {
+            display: list-item !important;
+            cursor: default;
+        }
+        .rel-list ul {
+            list-style-type: circle;
+            margin: 4px 0 0 0;
+            padding-left: 20px;
+            font-weight: normal;
+            color: #334155;
+        }
+        .shared-age {
+            border-left: 1px solid rgba(13, 13, 47, 0.18);
+            font-weight: 600;
+            color: rgb(13, 13, 47);
+            background-color: rgba(255, 255, 255, 0.35);
+        }
+        .family-table tfoot td {
+            background-color: rgba(13, 13, 47, 0.1);
+            font-weight: bold;
+            color: rgb(13, 13, 47);
+            text-align: center;
+            padding: 12px 20px;
+            border-bottom: none;
+            font-size: 0.92rem;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.82);
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            max-width: 85%;
+            max-height: 85vh;
+            border-radius: 16px;
+            border: 3px solid white;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+            animation: zoomIn 0.25s ease;
+        }
+        .close-btn {
+            position: absolute;
+            top: 24px;
+            right: 36px;
+            color: white;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        @keyframes zoomIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        .site-footer {
+            margin-top: auto;
+            padding-top: 28px;
+            text-align: center;
+            color: #ffffff;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+        }
+        .site-footer p {
+            margin: 0 auto;
+            max-width: 850px;
+        }
+        @media (max-width: 850px) {
+            .myfamilyboxy {
+                padding: 24px;
+            }
+        }
+    </style>
+</head>
+<body id="top">
+
+    <div class="sidenav">
+    <div class="user">
+        <a href="homepage.html">
+            <img src="C:\mypersonalwebsite\images\WhatsApp Image 2026-11-21 at 10.59.53.jpeg" class="user-img" width="50">
+            <div>
+                <h2>'ATIQAH AQLIMA</h2>
+            </div>
+            <img src="C:\mypersonalwebsite\images\dragon.png" class="dragon-img">
+        </a>
+    </div>
+    <ul>
+        <li>
+            <a href="biodata.html">
+                <img src="C:\mypersonalwebsite\images\user.png">
+                <p>User</p>
+            </a>
+        </li>
+        <li>
+            <a href="experience.html">
+                <img src="C:\mypersonalwebsite\images\experience.png">
+                <p>Experience</p>
+            </a>
+        </li>
+        <li>
+            <a href="education.html">
+                <img src="C:\mypersonalwebsite\images\mortarboard.png">
+                <p>Education</p>
+            </a>
+        </li>
+        <li>
+            <a href="myfamily.html">
+                <img src="C:\mypersonalwebsite\images\family.png">
+                <p>Family</p>
+            </a>
+        </li>
+        <li>
+            <a href="gallery.html">
+                <img src="C:\mypersonalwebsite\images\gallery.png">
+                <p>Gallery</p>
+            </a>
+        </li>
+    </ul>
+    </div>
+
+    <main class="content">
+        <div class="boxy">
+
+            <header class="header">
+                <h1>MY FAMILY</h1>
+                <span>IMD318 &bull; Personal Website</span>
+            </header>
+
+            <div class="myfamilyboxy">
+
+                <div class="myfamilyplace">
+                    <div class="family-photo-wrapper">
+                        <img src="C:\mypersonalwebsite\images\Warm Multigenerational Family Portrait.png" alt="My Family Photo" class="family-photo zoomable">
+                    </div>
+                    <div class="caption">
+                        <p>"My family photo — the people who always support, guide, and bring warmth into my life. HEHE"</p>
+                    </div>
+                </div>
+
+                <div class="family-table-wrapper">
+                    <table class="family-table">
+                        <caption>MY BELOVED FAMILY MEMBERS</caption>
+                        <thead>
+                            <tr>
+                                <th>Relationship</th>
+                                <th>Name</th>
+                                <th>Age</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="group-banner">
+                                <td colspan="3">Parents</td>
+                            </tr>
+                            <tr>
+                                <td class="member-role">
+                                    <ul class="rel-list">
+                                        <li>Father</li>
+                                    </ul>
+                                </td>
+                                <td>Vater</td>
+                                <td rowspan="2" class="shared-age">56 years old</td>
+                            </tr>
+                            <tr>
+                                <td class="member-role">
+                                    <ul class="rel-list">
+                                        <li>Mother</li>
+                                    </ul>
+                                </td>
+                                <td>Mutter</td>
+                            </tr>
+                            <tr class="group-banner">
+                                <td colspan="3">Siblings &amp; Family</td>
+                            </tr>
+                            <tr>
+                                <td class="member-role">
+                                    <ul class="rel-list">
+                                        <li>1st Sister</li>
+                                    </ul>
+                                </td>
+                                <td>Erste Schwester</td>
+                                <td>30 years old</td>
+                            </tr>
+                            <tr>
+                                <td class="member-role">
+                                    <ul class="rel-list">
+                                        <li>2nd Sister
+                                            <ul>
+                                                <li>Husband</li>
+                                            </ul>
+                                        </li>
+                                    </ul>
+                                </td>
+                                <td>Zweite Schwester<br><span style="color: #334155; font-size: 0.92rem;">Ehemann</span></td>
+                                <td>28 years old<br><span style="color: #334155; font-size: 0.92rem;">29 years old</span></td>
+                            </tr>
+                            <tr>
+                                <td class="member-role">
+                                    <ul class="rel-list">
+                                        <li>3rd Sister</li>
+                                    </ul>
+                                </td>
+                                <td>Dritte Schwester</td>
+                                <td>27 years old</td>
+                            </tr>
+                            <tr>
+                                <td class="member-role">
+                                    <ul class="rel-list">
+                                        <li>4th Sister</li>
+                                    </ul>
+                                </td>
+                                <td>Vierte Schwester</td>
+                                <td>20 years old</td>
+                            </tr>
+                            <tr>
+                                <td class="member-role">
+                                    <ul class="rel-list">
+                                        <li>5th Sister</li>
+                                    </ul>
+                                </td>
+                                <td>Funfte Schwester</td>
+                                <td>19 years old</td>
+                            </tr>
+                            <tr>
+                                <td class="member-role">
+                                    <ul class="rel-list">
+                                        <li>6th Sister</li>
+                                    </ul>
+                                </td>
+                                <td>Sechste Schwester</td>
+                                <td>16 years old</td>
+                            </tr>
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <td colspan="3">Total Family Members: 9 &bull; Forever Grateful To Them HEHE &hearts;</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+
+            </div>
+        </div>
+
+        <footer class="site-footer">
+            <a href="#top" class="back-to-top-box">&uarr; Back to Top</a> 
+            <p><strong>Statement of Responsibility: </strong>This website was created by 'Atiqah Aqlima with the intention of fulfilling the individual assignment of IMD318.<br>
+            &copy; 2026 'Atiqah Aqlima aka NOAH14TH. Hak Cipta Terpelihara. | <strong>Created: </strong>6th November 2026 | <strong>Last Updated: </strong>12th December 2026</p>
+        </footer>
+    </main>
+
+    <div id="imageModal" class="modal">
+        <span class="close-btn" id="closeModal">&times;</span>
+        <img class="modal-content" id="popupImg">
+    </div>
+
+    <script>
+        const zoomables = document.querySelectorAll('.zoomable');
+        const modal = document.getElementById('imageModal');
+        const popupImg = document.getElementById('popupImg');
+        const closeModal = document.getElementById('closeModal');
+
+        zoomables.forEach(img => {
+            img.onclick = function() {
+                modal.style.display = 'flex';
+                popupImg.src = this.src;
+            };
+        });
+        closeModal.onclick = function() {
+            modal.style.display = 'none';
+        };
+        modal.onclick = function(event) {
+            if (event.target === modal) {
+                modal.style.display = 'none';
+            }
+        };
+    </script>
+
+</body>
+</html>

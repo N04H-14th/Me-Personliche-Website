@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Homepage</title>
+    <link rel="icon" type="image/x-icon" href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSVj9xFhGMMSPIUgchLCHOVVtftUnt_fDwcs7Is7efNBQ&s=10">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        html {
+        scroll-behavior: smooth;
+        }
+        .back-to-top-box {
+            display: inline-block;
+            background-color: rgba(255, 255, 255, 0.72);
+            backdrop-filter: blur(8px);
+            border: 1.5px solid rgb(13, 13, 47);
+            border-radius: 14px;
+            padding: 10px 24px;
+            margin-bottom: 16px;
+            color: rgb(13, 13, 47);
+            font-weight: bold;
+            font-size: 0.9rem;
+            text-decoration: none;
+            text-shadow: none;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            transition: all 0.25s ease;
+        }
+        .back-to-top-box:hover {
+            background-color: rgb(13, 13, 47);
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+        body {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35)), url("https://c4.wallpaperflare.com/wallpaper/410/867/750/vector-forest-sunset-forest-sunset-forest-wallpaper-preview.jpg");
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            background-size: cover;
+            margin: 0;
+        }
+        .content {
+            margin-left: 110px;
+            padding: 30px 30px 20px 30px;
+            box-sizing: border-box;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            transition: margin-left 0.5s;
+        }
+        .sidenav:hover ~ .content {
+            margin-left: 280px;
+        }
+        .boxy {
+            width: 100%;
+            max-width: 1150px;
+            margin: 0 auto;
+        }
+        .header {
+            background-color: rgba(255, 255, 255, 0.65);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgb(13, 13, 47);
+            border-radius: 18px;
+            padding: 16px 28px;
+            margin-bottom: 24px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 1.6rem;
+            letter-spacing: 2px;
+            color: rgb(13, 13, 47);
+        }
+        .header span {
+            font-size: 0.9rem;
+            font-weight: bold;
+            color: rgb(13, 13, 47);
+        }
+        .boxes {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            align-items: stretch;
+        }
+        .square {
+            background-color: rgba(255, 255, 255, 0.65);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgb(13, 13, 47);
+            border-radius: 18px;
+            padding: 24px;
+            color: #1e293b;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .square h2, .square h3 {
+            margin: 0 0 14px 0;
+            font-size: 1.15rem;
+            letter-spacing: 0.5px;
+            color: rgb(13, 13, 47);
+            border-bottom: 1px solid rgba(13, 13, 47, 0.25);
+            padding-bottom: 8px;
+        }
+        .square p {
+            margin: 0 0 14px 0;
+            line-height: 1.55;
+            font-size: 0.95rem;
+        }
+        .profile-card {
+            grid-row: span 2;
+            text-align: center;
+            justify-content: center;
+            align-items: center;
+            padding: 32px 24px;
+        }
+        .avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid rgb(13, 13, 47);
+            margin-bottom: 16px;
+            box-shadow: 0 6px 16px rgba(13, 13, 47, 0.25);
+        }
+        .greeting {
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: rgb(13, 13, 47);
+            margin: 0 0 6px 0;
+        }
+        .profile-card h2.hero-name {
+            font-size: 1.5rem;
+            color: rgb(13, 13, 47);
+            border-bottom: none;
+            padding-bottom: 0;
+            margin: 0 0 10px 0;
+        }
+        .subtitle {
+            font-size: 0.95rem;
+            color: #1e293b;
+            line-height: 1.5;
+            margin: 0 0 22px 0;
+        }
+        .btn-primary {
+            display: inline-block;
+            background-color: rgb(13, 13, 47);
+            color: white;
+            border: 1px solid rgb(13, 13, 47);
+            border-radius: 20px;
+            text-decoration: none;
+            padding: 12px 26px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+        }
+        .btn-primary:hover {
+            background-color: white;
+            color: rgb(13, 13, 47);
+            box-shadow: 0 4px 12px rgba(13, 13, 47, 0.25);
+        }
+        .education-list {
+            list-style-type: disc;
+            padding-left: 20px;
+            margin: 0 0 14px 0;
+        }
+        .education-list li {
+            display: list-item;
+            margin: 0 0 8px 0;
+            font-size: 0.95rem;
+            line-height: 1.4;
+            cursor: default;
+        }
+        .square-link {
+            display: inline-block;
+            color: rgb(2, 45, 2);
+            font-weight: bold;
+            text-decoration: underline;
+            font-size: 0.9rem;
+            margin-top: auto;
+        }
+        .square-link:hover {
+            color: rgb(13, 13, 47);
+        }
+        .song-card {
+            flex-direction: row;
+            align-items: center;
+            gap: 20px;
+        }
+        .album-cover {
+            width: 130px;
+            height: 130px;
+            border-radius: 16px;
+            object-fit: cover;
+            border: 2px solid rgb(13, 13, 47);
+            flex-shrink: 0;
+            box-shadow: 0 4px 12px rgba(13, 13, 47, 0.2);
+        }
+        .song-info {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            min-width: 0;
+        }
+        .song-info h3 {
+            margin: 0 0 10px 0;
+        }
+        .song-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: rgb(13, 13, 47);
+            margin: 0 0 2px 0;
+        }
+        .song-artist {
+            font-size: 0.92rem;
+            font-style: italic;
+            color: #1e293b;
+            margin: 0 0 12px 0;
+        }
+        .audio-player {
+            width: 100%;
+            height: 38px;
+            border-radius: 20px;
+        }
+        .clock-time {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: rgb(13, 13, 47);
+            margin: 4px 0;
+        }
+        .clock-date, .location {
+            font-size: 0.9rem;
+            color: #1e293b;
+            margin: 4px 0 0 0;
+        }
+        .bottom-row-square {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 24px;
+            margin-top: 24px;
+        }
+        .site-footer {
+            margin-top: auto;
+            padding-top: 28px;
+            text-align: center;
+            color: #ffffff;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+        }
+        .site-footer p {
+            margin: 0 auto;
+            max-width: 850px;
+        }
+        @media (max-width: 992px) {
+            .home-grid, .bottom-row {
+                grid-template-columns: 1fr 1fr;
+            }
+            .profile-card {
+                grid-column: span 2;
+                grid-row: span 1;
+            }
+        }
+        @media (max-width: 650px) {
+            .home-grid, .bottom-row {
+                grid-template-columns: 1fr;
+            }
+            .profile-card {
+                grid-column: span 1;
+            }
+            .song-card {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body id="top">
+    
+    <div class="sidenav">
+        <div class="user">
+            <a href="homepage.html">
+                <img src="C:\mypersonalwebsite\images\WhatsApp Image 2026-11-21 at 10.59.53.jpeg" class="user-img" width="50">
+                <div>
+                    <h2>'ATIQAH AQLIMA</h2>
+                </div>
+                <img src="C:\mypersonalwebsite\images\dragon.png" class="dragon-img">
+            </a>
+        </div>
+        <ul>
+            <li>
+                <a href="biodata.html">
+                    <img src="C:\mypersonalwebsite\images\user.png">
+                    <p>User</p>
+                </a>
+            </li>
+            <li>
+                <a href="experience.html">
+                    <img src="C:\mypersonalwebsite\images\experience.png">
+                    <p>Experience</p>
+                </a>
+            </li>
+            <li>
+                <a href="education.html">
+                    <img src="C:\mypersonalwebsite\images\mortarboard.png">
+                    <p>Education</p>
+                </a>
+            </li>
+            <li>
+                <a href="myfamily.html">
+                    <img src="C:\mypersonalwebsite\images\family.png">
+                    <p>Family</p>
+                </a>
+            </li>
+            <li>
+                <a href="gallery.html">
+                    <img src="C:\mypersonalwebsite\images\gallery.png">
+                    <p>Gallery</p>
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <main class="content">
+        <div class="boxy">
+
+            <header class="header">
+                <h1>HOMEPAGE</h1>
+                <span>IMD318 &bull; Personal Website</span>
+            </header>
+
+            <div class="boxes">
+                <div class="square profile-card">
+                    <img src="C:\mypersonalwebsite\images\WhatsApp Image 2026-11-21 at 10.59.53.jpeg" alt="Profile Photo of 'Atiqah Aqlima" class="avatar">
+                    <p class="greeting">Assalamualaikum &amp; Good Day!</p>
+                    <h2 class="hero-name">I am 'Atiqah Aqlima</h2>
+                    <p class="subtitle">Student of UiTM | Course Code: <strong>IMD318</strong> <em>Introduction to Web Content Management &amp; Design</em>.</p>
+                    <a href="biodata.html" class="btn-primary">All About Me &rarr;</a>
+                </div>
+
+                <div class="square">
+                    <h2>Experience &#128188;</h2>
+                    <p>Active in participating in university programs and events.</p>
+                    <a href="experience.html" class="square-link">Explore more &rarr;</a>
+                </div>
+
+                <div class="square">
+                    <h2>Education &#x1F393;</h2>
+                    <ul class="education-list">
+                        <li>Universiti Teknologi Mara</li>
+                        <li>Sekolah Menengah Kebangsaan Taman Melawati</li>
+                    </ul>
+                    <a href="education.html" class="square-link">Explore More &rarr;</a>
+                </div>
+
+                <div class="square">
+                    <h2>My Family &#128106;</h2>
+                    <p>Learn more about my family.</p>
+                    <a href="myfamily.html" class="square-link">Explore more &rarr;</a>
+                </div>
+
+                <div class="square">
+                    <h2>Gallery &#128444;</h2>
+                    <p>Here is the collection of my life.</p>
+                    <a href="gallery.html" class="square-link">Explore more &rarr;</a>
+                </div>
+            </div>
+
+            <div class="bottom-row-square">
+                <div class="square song-card">
+                    <img src="C:\mypersonalwebsite\images\Mutter album photo.jpg" alt="Mutter Album Cover" class="album-cover" usemap="#album">
+                    <map name="album">
+                        <area shape="rect" coords="70,5,123,16" href="https://en.wikipedia.org/wiki/Rammstein" target="_blank" alt="Rammstein Wikipedia Site">
+                        <area shape="rect" coords="0,0,130,130" href="https://en.wikipedia.org/wiki/Mutter_(album)" target="_blank" alt="Mutter Album Info">
+                    </map>
+                    <div class="song-info">
+                        <h3>Favourite Song &#127925;</h3>
+                        <p class="song-title">Mutter</p>
+                        <p class="song-artist">Rammstein</p>
+                        <audio controls class="audio-player">
+                            <source src="C:\mypersonalwebsite\audio\Mutter - Rammstein.mp3" type="audio/mpeg">
+                        </audio>
+                    </div>
+                </div>
+
+                <div class="square">
+                    <h2>Local Time &#9200;</h2>
+                    <p id="live-clock" class="clock-time">00:00:00 AM</p>
+                    <p id="live-date" class="clock-date">Loading date...</p>
+                    <p class="location">&#128205; Kuala Lumpur, Malaysia</p>
+                </div>
+            </div>
+        </div>
+
+        <footer class="site-footer">
+            <a href="#top" class="back-to-top-box">&uarr; Back to Top &uarr;</a>
+            <p><strong>Statement of Responsibility: </strong>This website was created by 'Atiqah Aqlima with the intention of fulfilling the individual assignment of IMD318.<br>
+            &copy; 2026 'Atiqah Aqlima aka NOAH14TH. Hak Cipta Terpelihara. | <strong>Created: </strong>6th November 2026 | <strong>Last Updated: </strong>12th December 2026</p>
+        </footer>
+    </main>
+
+    <script>
+        function updateClock() {
+            const clockEl = document.getElementById('live-clock');
+            const dateEl = document.getElementById('live-date');
+            if (!clockEl || !dateEl) return;
+
+            const now = new Date();
+
+            clockEl.textContent = now.toLocaleTimeString('en-US', {
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit',
+                hour12: true
+            });
+
+            const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+            const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
+            dateEl.textContent = `${days[now.getDay()]}, ${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear()}`;
+        }
+        updateClock();
+        setInterval(updateClock, 1000);
+    </script>
+
+</body>
+</html>

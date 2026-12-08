@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Biodata - 'Atiqah Aqlima</title>
+    <link rel="icon" type="image/x-icon" href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTPViY-q5PkX_0GHevg7Qq0lbs0I9XWF_RPuymv3mT_Bg&s=10">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        body {
+            margin: 0;
+        }
+        html {
+        scroll-behavior: smooth;
+        }
+        .back-to-top-box {
+            display: inline-block;
+            background-color: rgba(255, 255, 255, 0.72);
+            backdrop-filter: blur(8px);
+            border: 1.5px solid rgb(13, 13, 47);
+            border-radius: 14px;
+            padding: 10px 24px;
+            margin-bottom: 16px;
+            color: rgb(13, 13, 47);
+            font-weight: bold;
+            font-size: 0.9rem;
+            text-decoration: none;
+            text-shadow: none;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            transition: all 0.25s ease;
+        }
+        .back-to-top-box:hover {
+            background-color: rgb(13, 13, 47);
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+        #bg-video {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            object-fit: cover;
+            z-index: -1;
+        }
+        .content {
+            margin-left: 110px;
+            padding: 30px 30px 20px 30px;
+            box-sizing: border-box;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            transition: margin-left 0.5s;
+        }
+        .sidenav:hover ~ .content {
+            margin-left: 280px;
+        }
+        .boxy {
+            width: 100%;
+            max-width: 1150px;
+            margin: 0 auto;
+        }
+        .header {
+            background-color: rgba(255, 255, 255, 0.55);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgb(13, 13, 47);
+            border-radius: 18px;
+            padding: 16px 28px;
+            margin-bottom: 32px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 1.45rem;
+            letter-spacing: 2px;
+            color: rgb(13, 13, 47);
+        }
+        .header span {
+            font-size: 0.85rem;
+            font-weight: bold;
+            color: rgb(13, 13, 47);
+        }
+        .biodata-grid {
+            display: grid;
+            grid-template-columns: 1.3fr 1fr; 
+            gap: 24px;
+            align-items: start;
+        }
+        .novelandsonghehe {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+        .square {
+            background-color: rgba(255, 255, 255, 0.65);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgb(13, 13, 47);
+            border-radius: 18px;
+            padding: 28px;
+            color: #1e293b;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+        }
+        .mybio {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            margin-bottom: 24px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(13, 13, 47, 0.25);
+        }
+        .bio-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid rgb(13, 13, 47);
+            cursor: pointer;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            flex-shrink: 0;
+        }
+        .bio-avatar:hover {
+            transform: scale(1.06);
+            box-shadow: 0 6px 18px rgba(13, 13, 47, 0.35);
+        }
+        .click-hint {
+            display: block;
+            font-size: 0.75rem;
+            text-align: center;
+            color: rgb(13, 13, 47);
+            margin-top: 6px;
+            font-style: italic;
+        }
+        .bioOne {
+            display: flex;
+            margin-bottom: 12px;
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+        .bioOne-label {
+            font-weight: bold;
+            color: rgb(13, 13, 47);
+            min-width: 155px;
+        }
+        .bioOne-value {
+            color: #1e293b;
+        }
+        .novelandsonghehe .square {
+            flex: 1;
+        }
+        .square h2 {
+            margin: 0 0 16px 0;
+            font-size: 1.25rem;
+            letter-spacing: 1px;
+            color: rgb(13, 13, 47);
+            border-bottom: 1px solid rgba(13, 13, 47, 0.25);
+            padding-bottom: 8px;
+        }
+        .item-list {
+            padding-left: 20px;
+            margin: 0;
+            max-height: 200px;
+            overflow-y: auto;
+            padding-right: 8px;
+        }
+        .item-list li {
+            margin-bottom: 14px;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #1e293b;
+        }
+        .item-list li a {
+            display: block;
+            font-size: 0.88rem;
+            font-weight: normal;
+            color: rgb(2, 45, 2);
+            text-decoration: underline;
+            margin-top: 2px;
+        }
+        .item-list li a:hover {
+            color: rgb(13, 13, 47);
+        }
+        .item-list li audio {
+            display: block;
+            width: 100%;
+            height: 32px;
+            margin-top: 6px;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.82);
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            max-width: 85%;
+            max-height: 85vh;
+            border-radius: 16px;
+            border: 3px solid white;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+            animation: zoomIn 0.25s ease;
+        }
+        .close-btn {
+            position: absolute;
+            top: 24px;
+            right: 36px;
+            color: white;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .site-footer {
+            margin-top: auto;
+            padding-top: 28px;
+            text-align: center;
+            color: #ffffff;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.75);
+        }
+        .site-footer p {
+            margin: 0 auto;
+            max-width: 800px;
+        }
+        @keyframes zoomIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        @media (max-width: 850px) {
+            .biodata-grid {
+                grid-template-columns: 1fr;
+            }
+            .mybio {
+                flex-direction: column;
+                text-align: center;
+            }
+            .bioOne-label {
+                min-width: 130px;
+            }
+        }
+    </style>
+</head>
+<body id="top">
+    <video autoplay muted loop playsinline id="bg-video">
+        <source src="C:\mypersonalwebsite\video\Loop Background _ Live Wallpaper _ Chilling Cat _ No Sound.mp4" type="video/mp4">
+    </video>
+
+    <div class="sidenav">
+        <div class="user">
+            <a href="homepage.html">
+                <img src="C:\mypersonalwebsite\images\WhatsApp Image 2026-11-21 at 10.59.53.jpeg" class="user-img" width="50">
+                <div>
+                    <h2>'ATIQAH AQLIMA</h2>
+                </div>
+                <img src="C:\mypersonalwebsite\images\dragon.png" class="dragon-img">
+            </a>
+        </div>
+        <ul>
+            <li>
+                <a href="biodata.html">
+                    <img src="C:\mypersonalwebsite\images\user.png">
+                    <p>User</p>
+                </a>
+            </li>
+            <li>
+                <a href="experience.html">
+                    <img src="C:\mypersonalwebsite\images\experience.png">
+                    <p>Experience</p>
+                </a>
+            </li>
+            <li>
+                <a href="education.html">
+                    <img src="C:\mypersonalwebsite\images\mortarboard.png">
+                    <p>Education</p>
+                </a>
+            </li>
+            <li>
+                <a href="myfamily.html">
+                    <img src="C:\mypersonalwebsite\images\family.png">
+                    <p>Family</p>
+                </a>
+            </li>
+            <li>
+                <a href="gallery.html">
+                    <img src="C:\mypersonalwebsite\images\gallery.png">
+                    <p>Gallery</p>
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <main class="content">
+        <div class="boxy">
+
+            <header class="header">
+                <h1>BIODATA</h1>
+                <span>IMD318 &bull; Personal Website</span>
+            </header>
+
+            <div class="biodata-grid">
+
+                <div class="square">
+                    <div class="mybio">
+                        <div>
+                            <img src="C:\mypersonalwebsite\images\WhatsApp Image 2026-11-22 at 07.50.12.jpeg" alt="Profile Photo" class="bio-avatar" id="profilePic">
+                            <span class="click-hint">Click to enlarge</span>
+                        </div>
+                        <div>
+                            <div class="bioOne">
+                                <span class="bioOne-label">Full Name :</span>
+                                <span class="bioOne-value">'Atiqah Aqlima XXXXX XXXXXX</span>
+                            </div>
+                            <div class="bioOne">
+                                <span class="bioOne-label">Class :</span>
+                                <span class="bioOne-value">xxxxxx</span>
+                            </div>
+                            <div class="bioOne">
+                                <span class="bioOne-label">Student ID :</span>
+                                <span class="bioOne-value">xxxxxxxxxx</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mybiodetails">
+                        <div class="bioOne">
+                            <span class="bioOne-label">Date of Birth :</span>
+                            <span class="bioOne-value">25 January 2006</span>
+                        </div>
+                        <div class="bioOne">
+                            <span class="bioOne-label">Place :</span>
+                            <span class="bioOne-value">Malaysia</span>
+                        </div>
+                        <div class="bioOne">
+                            <span class="bioOne-label">Favourite Colour :</span>
+                            <span class="bioOne-value">Red &amp; Forest Green</span>
+                        </div>
+                        <div class="bioOne">
+                            <span class="bioOne-label">Favourite Food :</span>
+                            <span class="bioOne-value">Ayam Masak Sambal, Ramen &amp; Creamy Tomyam Pasta</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="novelandsonghehe">
+
+                    <div class="square">
+                        <h2>NOVELS</h2>
+                        <ol class="item-list">
+                            <li>
+                                Trash Of The Count's Family
+                                <a href="https://www.empirenovel.com/novel/trash-of-the-counts-family" target="_blank">Read / View Details</a>
+                            </li>
+                            <li>
+                                Got Dropped into a Ghost Story, Still Gotta Work
+                                <a href="https://noveldex.io/series/novel/got-dropped-into-a-ghost-story-still-gotta-work?page=3" target="_blank">Read / View Details</a>
+                            </li>
+                            <li>
+                                The Artist Who Paints Dungeon
+                                <a href="https://novelfire.net/book/the-artist-who-paints-dungeon" target="_blank">Read / View Details</a>
+                            </li>
+                            <li>
+                                My House of Horrors
+                                <a href="https://novellunar.com/novel/my-house-of-horrors-v1" target="_blank">Read / View Details</a>
+                            </li>
+                            <li>
+                                Birth of the Demonic Sword
+                                <a href="https://freewebnovel.com/novel/birth-of-the-demonic-sword" target="_blank">Read / View Details</a>
+                            </li>
+                            <li>
+                                The Author's POV
+                                <a href="https://roliascan.com/manga/the-author-s-pov-novel/" target="_blank">Read / View Details</a>
+                            </li>
+                        </ol>
+                    </div>
+
+                    <div class="square">
+                        <h2>SONGS</h2>
+                        <ol class="item-list">
+                            <li>
+                                Du Hast - Rammstein
+                                <audio controls>
+                                    <source src="C:\mypersonalwebsite\audio\Du hast.mp3" type="audio/mp3">
+                                </audio>
+                            </li>
+                            <li>
+                                Uprising - Sabaton
+                                <audio controls>
+                                    <source src="C:\mypersonalwebsite\audio\SABATON - Uprising (Official Lyric Video).mp3" type="audio/mp3">
+                                </audio>
+                            </li>
+                            <li>
+                                VIDEOCLUB - Amour Plastique
+                                <audio controls>
+                                    <source src="C:\mypersonalwebsite\audio\Videoclub - Amour plastique (Paroles Lyrics).mp3" type="audio/mp3">
+                                </audio>
+                            </li>
+                            <li>
+                                Motive - Ariana Grande, Doja Cat
+                                <audio controls>
+                                    <source src="C:\mypersonalwebsite\audio\Ariana Grande, Doja Cat - motive (official audio).mp3" type="audio/mp3">
+                                </audio>
+                            </li>
+                            <li>
+                                BTBT - B.I X Soulja Boy (Feat. DeVita)
+                                <audio controls>
+                                    <source src="C:\mypersonalwebsite\audio\B.I X Soulja Boy - BTBT (Feat. DeVita)「Audio」.mp3" type="audio/mp3">
+                                </audio>
+                            </li>
+                            <li>
+                                Nightcall - Kavinsky
+                                <audio controls>
+                                    <source src="C:\mypersonalwebsite\audio\Kavinsky - Nightcall (Drive Original Movie Soundtrack) (Official Audio).mp3" type="audio/mp3">
+                                </audio>
+                            </li>
+                        </ol>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+        <footer class="site-footer">
+            <a href="#top" class="back-to-top-box">&uarr; Back to Top &uarr;</a>
+            <p><strong>Statement of Responsibility: </strong>This website was created by 'Atiqah Aqlima with the intention of fulfilling the individual assignment of IMD318.<br>
+            &copy; 2026 'Atiqah Aqlima aka NOAH14TH. Hak Cipta Terpelihara. | <strong>Created: </strong>6th November 2026 | <strong>Last Updated: </strong>12th December 2026</p>
+        </footer>
+    </main>
+
+    <div id="imageModal" class="modal">
+        <span class="close-btn" id="closeModal">&times;</span>
+        <img class="modal-content" id="popupImg">
+    </div>
+
+    <script>
+        const profilePic = document.getElementById('profilePic');
+        const modal = document.getElementById('imageModal');
+        const popupImg = document.getElementById('popupImg');
+        const closeModal = document.getElementById('closeModal');
+
+        profilePic.onclick = function() {
+            modal.style.display = 'flex';
+            popupImg.src = this.src;
+        };
+
+        closeModal.onclick = function() {
+            modal.style.display = 'none';
+        };
+
+        modal.onclick = function(event) {
+            if (event.target === modal) {
+                modal.style.display = 'none';
+            }
+        };
+        const allAudios = document.querySelectorAll('audio');
+        allAudios.forEach(audio => {
+            audio.addEventListener('play', () => {
+                allAudios.forEach(other => {
+                    if (other !== audio) other.pause();
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>

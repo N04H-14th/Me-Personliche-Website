@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Gallery - 'Atiqah Aqlima</title>
+    <link rel="icon" type="image/x-icon" href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTPViY-q5PkX_0GHevg7Qq0lbs0I9XWF_RPuymv3mT_Bg&s=10">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        .back-to-top-box {
+            display: inline-block;
+            background-color: rgba(255, 255, 255, 0.72);
+            backdrop-filter: blur(8px);
+            border: 1.5px solid rgb(13, 13, 47);
+            border-radius: 14px;
+            padding: 10px 24px;
+            margin-bottom: 16px;
+            color: rgb(13, 13, 47);
+            font-weight: bold;
+            font-size: 0.9rem;
+            text-decoration: none;
+            text-shadow: none;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            transition: all 0.25s ease;
+        }
+        .back-to-top-box:hover {
+            background-color: rgb(13, 13, 47);
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+        body {
+            background-image: url("https://c4.wallpaperflare.com/wallpaper/222/1004/1015/landscape-digital-art-river-mountains-wallpaper-preview.jpg");
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            background-size: cover;
+            margin: 0;
+        }
+        .content {
+            margin-left: 110px;
+            padding: 30px 30px 20px 30px;
+            box-sizing: border-box;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            transition: margin-left 0.5s;
+        }
+        .sidenav:hover ~ .content {
+            margin-left: 280px;
+        }
+        .boxy {
+            width: 100%;
+            max-width: 1150px;
+            margin: 0 auto;
+        }
+        .header {
+            background-color: rgba(255, 255, 255, 0.55);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgb(13, 13, 47);
+            border-radius: 18px;
+            padding: 16px 28px;
+            margin-bottom: 24px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 1.45rem;
+            letter-spacing: 2px;
+            color: rgb(13, 13, 47);
+        }
+        .header span {
+            font-size: 0.85rem;
+            font-weight: bold;
+            color: rgb(13, 13, 47);
+        }
+        .gallery {
+            background-color: rgba(255, 255, 255, 0.62);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgb(13, 13, 47);
+            border-radius: 18px;
+            padding: 28px 34px 34px 34px;
+            color: #1e293b;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+        }
+        .tab-wrapper {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 26px;
+        }
+        .tab-pill {
+            display: inline-flex;
+            background-color: rgba(255, 255, 255, 0.7);
+            border: 1.5px solid rgb(13, 13, 47);
+            border-radius: 999px;
+            padding: 4px;
+            box-shadow: 0 4px 12px rgba(13, 13, 47, 0.12);
+        }
+        .tab-btn {
+            background: transparent;
+            border: none;
+            padding: 9px 28px;
+            border-radius: 999px;
+            font-size: 0.95rem;
+            font-weight: bold;
+            color: rgb(13, 13, 47);
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+        .tab-btn:hover {
+            background-color: rgba(13, 13, 47, 0.1);
+        }
+        .tab-btn.active {
+            background-color: rgb(13, 13, 47);
+            color: #ffffff;
+        }
+        .bento-gallery {
+            display: none;
+            grid-template-columns: 0.9fr 1.1fr 1.35fr;
+            grid-template-rows: 220px 220px;
+            gap: 18px;
+        }
+        .bento-gallery.active {
+            display: grid;
+            animation: fadeIn 0.3s ease;
+        }
+        .media-box {
+            position: relative;
+            border-radius: 14px;
+            border: 2px solid rgb(13, 13, 47);
+            overflow: hidden;
+            background-color: rgba(13, 13, 47, 0.1);
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+            cursor: pointer;
+        }
+        .media-box.feature-box {
+            grid-column: 3;
+            grid-row: 1 / span 2;
+        }
+        .media-box img,
+        .media-box video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+        .media-box:hover img,
+        .media-box:hover video {
+            transform: scale(1.04);
+        }
+        .media-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(13, 13, 47, 0.85));
+            color: #ffffff;
+            font-size: 0.82rem;
+            padding: 18px 12px 10px 12px;
+            opacity: 0;
+            transition: opacity 0.25s ease;
+            pointer-events: none;
+        }
+        .media-box:hover .media-caption {
+            opacity: 1;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.85);
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            max-width: 85%;
+            max-height: 85vh;
+            border-radius: 16px;
+            border: 3px solid white;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+            animation: zoomIn 0.25s ease;
+        }
+        .close-btn {
+            position: absolute;
+            top: 24px;
+            right: 36px;
+            color: white;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes zoomIn {
+            from { transform: scale(0.85); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        .site-footer {
+            margin-top: auto;
+            padding-top: 28px;
+            text-align: center;
+            color: #ffffff;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+        }
+        .site-footer p {
+            margin: 0 auto;
+            max-width: 850px;
+        }
+        @media (max-width: 900px) {
+            .bento-gallery.active {
+                grid-template-columns: 1fr 1fr;
+                grid-template-rows: auto;
+            }
+            .media-box {
+                height: 220px;
+            }
+            .media-box.feature-box {
+                grid-column: span 2;
+                grid-row: auto;
+                height: 320px;
+            }
+        }
+        @media (max-width: 600px) {
+            .gallery-card {
+                padding: 20px;
+            }
+            .bento-gallery.active {
+                grid-template-columns: 1fr;
+            }
+            .media-box.feature-box {
+                grid-column: span 1;
+                height: 260px;
+            }
+        }
+    </style>
+</head>
+<body id="top">
+
+    <div class="sidenav">
+    <div class="user">
+        <a href="homepage.html">
+            <img src="C:\mypersonalwebsite\images\WhatsApp Image 2026-11-21 at 10.59.53.jpeg" class="user-img" width="50">
+            <div>
+                <h2>'ATIQAH AQLIMA</h2>
+            </div>
+            <img src="C:\mypersonalwebsite\images\dragon.png" class="dragon-img">
+        </a>
+    </div>
+    <ul>
+        <li>
+            <a href="biodata.html">
+                <img src="C:\mypersonalwebsite\images\user.png">
+                <p>User</p>
+            </a>
+        </li>
+        <li>
+            <a href="experience.html">
+                <img src="C:\mypersonalwebsite\images\experience.png">
+                <p>Experience</p>
+            </a>
+        </li>
+        <li>
+            <a href="education.html">
+                <img src="C:\mypersonalwebsite\images\mortarboard.png">
+                <p>Education</p>
+            </a>
+        </li>
+        <li>
+            <a href="myfamily.html">
+                <img src="C:\mypersonalwebsite\images\family.png">
+                <p>Family</p>
+            </a>
+        </li>
+        <li>
+            <a href="gallery.html">
+                <img src="C:\mypersonalwebsite\images\gallery.png">
+                <p>Gallery</p>
+            </a>
+        </li>
+    </ul>
+    </div>
+
+    <main class="content">
+        <div class="boxy">
+
+            <header class="header">
+                <h1>GALLERY</h1>
+                <span>IMD318 &bull; Personal Website</span>
+            </header>
+
+            <div class="gallery">
+
+                <div class="tab-wrapper">
+                    <div class="tab-pill">
+                        <button class="tab-btn active" type="button" data-target="personal-grid">Personal</button>
+                        <button class="tab-btn" type="button" data-target="friends-grid">Friends</button>
+                    </div>
+                </div>
+
+                <div id="personal-grid" class="bento-gallery active">
+
+                    <div class="media-box">
+                        <img src="C:\mypersonalwebsite\images\WhatsApp Image 2026-11-26 at 23.36.08.jpeg" alt="Selfie">
+                        <div class="media-caption">IKEA MyTown</div>
+                    </div>
+
+                    <div class="media-box">
+                        <img src="C:\mypersonalwebsite\images\WhatsApp Image 2026-11-26 at 23.36.07.jpeg" alt="Zus Coffee Drinks">
+                        <div class="media-caption">Zus Coffee</div>
+                    </div>
+
+                    <div class="media-box">
+                        <img src="C:\mypersonalwebsite\images\WhatsApp Image 2026-11-26 at 23.36.06.jpeg" alt="Selfie">
+                        <div class="media-caption">IOI City Mall</div>
+                    </div>
+
+                    <div class="media-box feature-box">
+                        <video autoplay muted loop playsinline>
+                            <source src="C:\mypersonalwebsite\video\WhatsApp Video 2026-12-08 at 23.38.40.mp4" type="video/mp4">
+                        </video>
+                        <div class="media-caption">Roblox</div>
+                    </div>
+
+                    <div class="media-box">
+                        <img src="C:\mypersonalwebsite\images\WhatsApp Image 2026-11-26 at 23.36.08 (1).jpeg" alt="Pulau Pinang Beach">
+                        <div class="media-caption">Pulau Pinang Beach</div>
+                    </div>
+
+                </div>
+
+                <div id="friends-grid" class="bento-gallery">
+
+                    <div class="media-box">
+                        <img src="C:\mypersonalwebsite\images\group class photo.png" alt="JSI1105A Class Photo">
+                        <div class="media-caption">Group Class Photo</div>
+                    </div>
+
+                    <div class="media-box">
+                        <img src="C:\mypersonalwebsite\images\WhatsApp Image 2026-11-27 at 00.41.19.jpeg" alt="Selfie with friends">
+                        <div class="media-caption">After Class</div>
+                    </div>
+
+                    <div class="media-box feature-box">
+                        <img src="C:\mypersonalwebsite\images\WhatsApp Image 2026-11-26 at 23.39.22 (1).jpeg" alt="Gossip in the car">
+                        <div class="media-caption">In the car i guess lolol</div>
+                    </div>
+                    
+                    <div class="media-box">
+                        <img src="C:\meine personliche website\images\WhatsApp Image 2026-11-26 at 23.39.23.jpeg" alt="Black catto and me">
+                        <div class="media-caption">With Catto</div>
+                    </div>
+
+                    <div class="media-box">
+                        <video autoplay muted loop playsinline>
+                            <source src="C:\mypersonalwebsite\video\WhatsApp Video 2026-11-27 at 00.42.45.mp4" type="video/mp4">
+                        </video>
+                        <div class="media-caption">During Intern</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="site-footer">
+            <a href="#top" class="back-to-top-box">&uarr; Back to Top</a>
+            <p><strong>Statement of Responsibility: </strong>This website was created by 'Atiqah Aqlima with the intention of fulfilling the individual assignment of IMD318.<br>
+            &copy; 2026 'Atiqah Aqlima aka NOAH14TH. Hak Cipta Terpelihara. | <strong>Created: </strong>6th November 2026 | <strong>Last Updated: </strong>12th December 2026</p>
+        </footer>
+    </main>
+
+    <div id="mediaModal" class="modal">
+        <span class="close-btn" id="closeModal">&times;</span>
+        <img class="modal-content" id="popupImg" style="display: none;">
+        <video class="modal-content" id="popupVideo" controls style="display: none;"></video>
+    </div>
+
+    <script>
+        const tabButtons = document.querySelectorAll('.tab-btn');
+        const galleries = document.querySelectorAll('.bento-gallery');
+
+        tabButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                tabButtons.forEach(b => b.classList.remove('active'));
+                galleries.forEach(g => g.classList.remove('active'));
+
+                btn.classList.add('active');
+                document.getElementById(btn.dataset.target).classList.add('active');
+            });
+        });
+
+        const mediaBoxes = document.querySelectorAll('.media-box');
+        const modal = document.getElementById('mediaModal');
+        const popupImg = document.getElementById('popupImg');
+        const popupVideo = document.getElementById('popupVideo');
+        const closeModal = document.getElementById('closeModal');
+
+        mediaBoxes.forEach(box => {
+            box.addEventListener('click', () => {
+                const img = box.querySelector('img');
+                const video = box.querySelector('video');
+
+                modal.style.display = 'flex';
+
+                if (img) {
+                    popupVideo.style.display = 'none';
+                    popupVideo.pause();
+                    popupImg.style.display = 'block';
+                    popupImg.src = img.src;
+                } else if (video) {
+                    popupImg.style.display = 'none';
+                    popupVideo.style.display = 'block';
+                    popupVideo.src = video.querySelector('source').src;
+                    popupVideo.play();
+                }
+            });
+        });
+
+        function hideModal() {
+            modal.style.display = 'none';
+            popupVideo.pause();
+            popupVideo.src = '';
+        }
+        closeModal.onclick = hideModal;
+        modal.onclick = (e) => {
+            if (e.target === modal) hideModal();
+        };
+    </script>
+
+</body>
+</html>

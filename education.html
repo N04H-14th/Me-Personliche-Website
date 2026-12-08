@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Education - 'Atiqah Aqlima</title>
+    <link rel="icon" type="image/x-icon" href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTPViY-q5PkX_0GHevg7Qq0lbs0I9XWF_RPuymv3mT_Bg&s=10">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        .back-to-top-box {
+            display: inline-block;
+            background-color: rgba(255, 255, 255, 0.72);
+            backdrop-filter: blur(8px);
+            border: 1.5px solid rgb(13, 13, 47);
+            border-radius: 14px;
+            padding: 10px 24px;
+            margin-bottom: 16px;
+            color: rgb(13, 13, 47);
+            font-weight: bold;
+            font-size: 0.9rem;
+            text-decoration: none;
+            text-shadow: none;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            transition: all 0.25s ease;
+        }
+        .back-to-top-box:hover {
+            background-color: rgb(13, 13, 47);
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+        body {
+            background-image: url("https://c4.wallpaperflare.com/wallpaper/138/993/73/digital-art-samurai-warrior-landscape-wallpaper-preview.jpg");
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            background-size: cover;
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+        .content {
+            margin-left: 110px;
+            padding: 30px 30px 20px 30px;
+            box-sizing: border-box;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            transition: margin-left 0.5s;
+        }
+        .sidenav:hover ~ .content {
+            margin-left: 280px;
+        }
+        .boxy {
+            width: 100%;
+            max-width: 1150px;
+            margin: 0 auto;
+        }
+        .header {
+            background-color: rgba(255, 255, 255, 0.53);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgb(13, 13, 47);
+            border-radius: 18px;
+            padding: 16px 28px;
+            margin-bottom: 48px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 1.45rem;
+            letter-spacing: 2px;
+            color: rgb(13, 13, 47);
+        }
+        .header span {
+            font-size: 0.85rem;
+            font-weight: bold;
+            color: rgb(13, 13, 47);
+        }
+        .accordion-list {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+        .accordion-item {
+            background-color: rgba(255, 255, 255, 0.45);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgb(13, 13, 47);
+            border-radius: 18px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+        }
+        .accordion-btn {
+            width: 100%;
+            background: transparent;
+            border: none;
+            padding: 18px 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            text-align: left;
+            font-family: Arial, sans-serif;
+            transition: background-color 0.25s ease;
+        }
+        .accordion-btn:hover {
+            background-color: rgba(255, 255, 255, 0.35);
+        }
+        .accordion-btn.active {
+            background-color: rgba(13, 13, 47, 0.08);
+            border-bottom: 1px solid rgba(13, 13, 47, 0.25);
+        }
+        .bar-title {
+            font-size: 1.05rem;
+            font-weight: bold;
+            color: rgb(13, 13, 47);
+        }
+        .bar-years {
+            font-size: 0.85rem;
+            font-weight: normal;
+            color: #334155;
+            margin-left: 10px;
+        }
+        .plus-icon {
+            font-size: 1.45rem;
+            font-weight: bold;
+            color: rgb(13, 13, 47);
+            line-height: 1;
+            transition: transform 0.25s ease;
+        }
+        .accordion-panel {
+            display: none;
+            padding: 22px 28px;
+            color: #1e293b;
+        }
+        .accordion-panel.open {
+            display: block;
+            animation: fadeIn 0.25s ease;
+        }
+        .edu-title {
+            margin: 0 0 14px 0;
+            font-size: 1.1rem;
+            color: rgb(13, 13, 47);
+            border-bottom: 1px solid rgba(13, 13, 47, 0.2);
+            padding-bottom: 8px;
+        }
+        .edu-body {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 28px;
+        }
+        .edu-info {
+            flex: 1;
+            list-style-type: disc;
+            padding-left: 20px;
+            margin: 0;
+            line-height: 1.7;
+            font-size: 0.9rem;
+        }
+        .edu-info li {
+            display: list-item;
+            margin-bottom: 5px;
+            cursor: default;
+        }
+        .sub-list {
+            list-style-type: lower-roman;
+            padding-left: 24px;
+            margin: 4px 0;
+            font-size: 0.88rem;
+        }
+        .sub-list li {
+            display: list-item;
+            margin-bottom: 2px;
+        }
+        .edu-photo-box {
+            width: 220px;
+            flex-shrink: 0;
+            text-align: center;
+        }
+        .edu-photo {
+            width: 100%;
+            height: 160px;
+            object-fit: contain;
+            background-color: #ffffff;
+            padding: 10px;
+            box-sizing: border-box;
+            border-radius: 14px;
+            border: 2px solid rgb(13, 13, 47);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            cursor: pointer;
+            transition: transform 0.25s ease;
+        }
+        .edu-photo:hover {
+            transform: scale(1.03);
+        }
+        .photo-caption {
+            display: block;
+            font-size: 0.78rem;
+            color: rgb(13, 13, 47);
+            margin-top: 6px;
+            font-style: italic;
+        }
+        .site-footer {
+            margin-top: auto;
+            padding-top: 28px;
+            text-align: center;
+            color: #ffffff;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+        }
+        .site-footer p {
+            margin: 0 auto;
+            max-width: 850px;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @media (max-width: 850px) {
+            .edu-body {
+                flex-direction: column;
+            }
+            .edu-photo-box {
+                width: 100%;
+            }
+            .edu-photo {
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+<body id="top">
+
+    <div class="sidenav">
+    <div class="user">
+        <a href="homepage.html">
+            <img src="C:\mypersonalwebsite\images\WhatsApp Image 2026-11-21 at 10.59.53.jpeg" class="user-img" width="50">
+            <div>
+                <h2>'ATIQAH AQLIMA</h2>
+            </div>
+            <img src="C:\mypersonalwebsite\images\dragon.png" class="dragon-img">
+        </a>
+    </div>
+    <ul>
+        <li>
+            <a href="biodata.html">
+                <img src="C:\mypersonalwebsite\images\user.png">
+                <p>User</p>
+            </a>
+        </li>
+        <li>
+            <a href="experience.html">
+                <img src="C:\mypersonalwebsite\images\experience.png">
+                <p>Experience</p>
+            </a>
+        </li>
+        <li>
+            <a href="education.html">
+                <img src="C:\mypersonalwebsite\images\mortarboard.png">
+                <p>Education</p>
+            </a>
+        </li>
+        <li>
+            <a href="myfamily.html">
+                <img src="C:\mypersonalwebsite\images\family.png">
+                <p>Family</p>
+            </a>
+        </li>
+        <li>
+            <a href="gallery.html">
+                <img src="C:\mypersonalwebsite\images\gallery.png">
+                <p>Gallery</p>
+            </a>
+        </li>
+    </ul>
+    </div>
+
+    <main class="content">
+        <div class="boxy">
+
+            <header class="header">
+                <h1>EDUCATION</h1>
+                <span>IMD318 &bull; Personal Website</span>
+            </header>
+
+            <div class="accordion-list">
+
+                <div class="accordion-item">
+                    <button class="accordion-btn" type="button">
+                        <div>
+                            <span class="bar-title">Universiti Teknologi MARA</span>
+                            <span class="bar-years">(20XX – Now)</span>
+                        </div>
+                        <span class="plus-icon">+</span>
+                    </button>
+                    <div class="accordion-panel">
+                        <h2 class="edu-title">Universiti Teknologi MARA (UiTM)</h2>
+                        <div class="edu-body">
+                            <ul class="edu-info">
+                                <li><strong>Duration :</strong> 20XX – Now</li>
+                                <li><strong>Faculty :</strong> Faculty of Information Science</li>
+                                <li><strong>Programme :</strong> Diploma in Information Management</li>
+                                <li><strong>Current CGPA :</strong> 3.67</li>
+                            </ul>
+                            <div class="edu-photo-box">
+                                <img src="C:\mypersonalwebsite\images\UITM LOGO PNG.png" alt="Universiti Teknologi MARA" class="edu-photo">
+                                <span class="photo-caption">Logo of Universiti Teknologi MARA</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button class="accordion-btn" type="button">
+                        <div>
+                            <span class="bar-title">Sekolah Menengah Kebangsaan Taman Melawati</span>
+                            <span class="bar-years">(20XX – 20XX/20XX)</span>
+                        </div>
+                        <span class="plus-icon">+</span>
+                    </button>
+                    <div class="accordion-panel">
+                        <h2 class="edu-title">Sekolah Menengah Kebangsaan Taman Melawati</h2>
+                        <div class="edu-body">
+                            <ul class="edu-info">
+                                <li><strong>Duration :</strong> 20XX – 20XX/20XX</li>
+                                <li><strong>Sport House :</strong> Panglima (Green House)</li>
+                                <li>
+                                    <strong>Sport Club :</strong>
+                                    <ol class="sub-list">
+                                        <li>Chess (Form 1 – 3)</li>
+                                        <li>Badminton (Form 4 – 5)</li>
+                                    </ol>
+                                </li>
+                                <li><strong>Uniformed Unit :</strong> Pengakap</li>
+                                <li><strong>Clubs and Societies :</strong> Persatuan Agama Islam</li>
+                                <li><strong>School Board :</strong> Head of Library Prefect</li>
+                                <li><strong>SPM Result :</strong> 5A 4B</li>
+                            </ul>
+                            <div class="edu-photo-box">
+                                <img src="C:\mypersonalwebsite\images\SMKTM.jpg" alt="SMK Taman Melawati" class="edu-photo">
+                                <span class="photo-caption">Logo of SMK Taman Melawati</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button class="accordion-btn" type="button">
+                        <div>
+                            <span class="bar-title">Sekolah Kebangsaan Taman Melawati 2</span>
+                            <span class="bar-years">(20XX – 20XX)</span>
+                        </div>
+                        <span class="plus-icon">+</span>
+                    </button>
+                    <div class="accordion-panel">
+                        <h2 class="edu-title">Sekolah Kebangsaan Taman Melawati 2</h2>
+                        <div class="edu-body">
+                            <ul class="edu-info">
+                                <li><strong>Duration :</strong> 20XX – 20XX</li>
+                                <li><strong>Sport House :</strong> Purple House</li>
+                                <li><strong>Sports Club :</strong> Badminton</li>
+                                <li><strong>Uniformed Unit :</strong> Pergerakan Puteri Islam Malaysia</li>
+                                <li><strong>Clubs and Societies :</strong> Islamic Society</li>
+                                <li><strong>UPSR Result :</strong> 1A 5B</li>
+                            </ul>
+                            <div class="edu-photo-box">
+                                <img src="C:\mypersonalwebsite\images\SKTM2 LOGO JPG.jpg" alt="SK Taman Melawati" class="edu-photo">
+                                <span class="photo-caption">Logo of SK Taman Melawati 2</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="site-footer">
+            <a href="#top" class="back-to-top-box">&uarr; Back to Top &uarr;</a>
+            <p><strong>Statement of Responsibility: </strong>This website was created by 'Atiqah Aqlima with the intention of fulfilling the individual assignment of IMD318.<br>
+            &copy; 2026 'Atiqah Aqlima aka NOAH14TH. Hak Cipta Terpelihara. | <strong>Created: </strong>6th November 2026 | <strong>Last Updated: </strong>12th December 2026</p>
+        </footer>
+    </main>
+
+    <script>
+        const buttons = document.querySelectorAll('.accordion-btn');
+
+        buttons.forEach(button => {
+            button.addEventListener('click', () => {
+                const panel = button.nextElementSibling;
+                const icon = button.querySelector('.plus-icon');
+                const isOpen = panel.classList.contains('open');
+
+                if (isOpen) {
+                    panel.classList.remove('open');
+                    button.classList.remove('active');
+                    icon.textContent = '+';
+                } else {
+                    panel.classList.add('open');
+                    button.classList.add('active');
+                    icon.innerHTML = '&minus;';
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
